@@ -20,7 +20,6 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from rembg import remove
 from skimage.measure import label, regionprops
 from skimage.filters import threshold_otsu, sobel
 from skimage.segmentation import watershed
@@ -31,6 +30,8 @@ from scipy import ndimage
 
 def remove_background(src_path: Path) -> Image.Image:
     """Return a transparent (RGBA) PIL image with the background removed."""
+    from rembg import remove  # Only the learned background model needs this dependency.
+
     with src_path.open("rb") as f:
         bg_removed = remove(f.read())          # rembg does the heavy lifting
     img = Image.open(io.BytesIO(bg_removed))  # load from bytes
